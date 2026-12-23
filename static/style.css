@@ -1,0 +1,17 @@
+body { background: #f3f6fa; color: #162842; }
+.container { max-width: 970px; }
+nav { background: #112844; color: white; }
+.navbar-brand, .navbar-brand:hover { color: white; }
+.logo { display: inline-grid; place-content: center; background: #6de1ce; color: #112844; width: 32px; height: 32px; border-radius: 10px; font-size: 26px; }
+h1 { font-weight: 750; letter-spacing: -.035em; font-size: clamp(1.8rem,4vw,2.5rem); }
+.panel { background: white; border: 1px solid #dce4ec; border-radius: 18px; box-shadow: 0 8px 24px #12365308; overflow-wrap: anywhere; }
+article + article { border-top: 1px solid #e1e8ef; }
+a { color: #115c76; font-weight: 650; text-decoration: none; }
+a:hover { text-decoration: underline; }
+small, dt { color: #53667c; }
+.eyebrow { text-transform: uppercase; letter-spacing: .13em; font-size: .77rem; font-weight: 750; color: #086959; margin-bottom: .4rem; }
+.priority, .count { display: inline-block; font-size: .85rem; font-weight: 650; border-radius: 30px; padding: .3rem .85rem; }
+.High { background: #ffe6e4; color: #a22d32; }
+.Medium { background: #fff1cf; color: #895003; }
+.Low { background: #d9f6ed; color: #136653; }
+.count { background: #e1e9f4; vertical-align: middle; }

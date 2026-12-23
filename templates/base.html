@@ -1,0 +1,21 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}IT Help Desk{% endblock %} | CampusFix</title>
+    <link rel="stylesheet" href="{% static 'bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+<nav class="navbar">
+    <div class="container gap-3 py-2">
+        <a class="navbar-brand fw-bold" href="{% url 'ticket_list' %}"><span class="logo">+</span> CampusFix</a>
+    </div>
+</nav>
+<main class="container py-5">
+    {% block content %}{% endblock %}
+</main>
+</body>
+</html>

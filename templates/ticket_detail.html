@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}{{ ticket.title }}{% endblock %}
+{% block content %}
+<a href="{% url 'ticket_list' %}">&larr; All tickets</a>
+<article class="panel p-4 p-md-5 mt-4">
+    <p class="eyebrow">Ticket #{{ ticket.pk }}</p>
+    <h1>{{ ticket.title }}</h1>
+    <dl class="row gy-3 my-4">
+        <div class="col-6 col-md-3"><dt>Category</dt><dd>{{ ticket.category.name }}</dd></div>
+        <div class="col-6 col-md-3"><dt>Priority</dt><dd><span class="priority {{ ticket.priority }}">{{ ticket.priority }}</span></dd></div>
+        <div class="col-6 col-md-3"><dt>Reporter</dt><dd>{{ ticket.reporter.username }}</dd></div>
+        <div class="col-6 col-md-3"><dt>Created</dt><dd>{{ ticket.created_at|date:"d M Y" }}</dd></div>
+    </dl>
+    <h2 class="h5">Description</h2>
+    <p>{{ ticket.description|linebreaksbr }}</p>
+</article>
+{% endblock %}

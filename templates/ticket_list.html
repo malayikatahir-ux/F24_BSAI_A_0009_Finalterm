@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Tickets{% endblock %}
+{% block content %}
+<p class="eyebrow">Campus IT support</p>
+<h1 class="mb-4">All tickets <span class="count">{{ ticket_list|length }}</span></h1>
+<section class="panel">
+    {% for ticket in ticket_list %}
+    <article class="d-flex flex-wrap gap-3 align-items-center p-4">
+        <div class="me-auto">
+            <h2 class="h5"><a href="{{ ticket.get_absolute_url }}">{{ ticket.title }}</a></h2>
+            <small>{{ ticket.category.name }} &middot; {{ ticket.reporter.username }} &middot; {{ ticket.created_at|date:"d M Y" }}</small>
+        </div>
+        <span class="priority {{ ticket.priority }}">{{ ticket.priority }}</span>
+    </article>
+    {% empty %}
+    <p class="p-4">No tickets yet.</p>
+    {% endfor %}
+</section>
+{% endblock %}
