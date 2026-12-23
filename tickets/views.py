@@ -1,7 +1,31 @@
+from django.contrib.auth import get_user_model, login
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.db import IntegrityError, transaction
+from django.urls import reverse_lazy
 from django.views.generic import CreateView, DetailView, ListView, UpdateView
-from .forms import TicketForm
+from .forms import SignUpForm, TicketForm
 from .models import Ticket
+
+
+class SignUp(CreateView):
+    form_class = SignUpForm
+    template_name = "registration/login.html"
+    extra_context = {"signup": True}
+    success_url = reverse_lazy("ticket_list")
+
+    def form_valid(self, form):
+        # Two requests can both pass validation before either account is saved.
+        username = form.cleaned_data["username"]
+        try:
+            with transaction.atomic():
+                response = super().form_valid(form)
+        except IntegrityError:
+            if not get_user_model().objects.filter(username__iexact=username).exists():
+                raise
+            form.add_error("username", form.duplicate_message)
+            return self.form_invalid(form)
+        login(self.request, self.object)
+        return response
 
 
 class TicketList(LoginRequiredMixin, ListView):

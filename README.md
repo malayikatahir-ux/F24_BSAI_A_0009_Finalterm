@@ -13,7 +13,7 @@ python -m venv .venv
 .venv\Scripts\python manage.py runserver
 ```
 
-Open http://127.0.0.1:8000/ to sign in. The Classroom ZIP includes a local demonstration database. The Git repository excludes the database and credentials. For a fresh database run `python manage.py createsuperuser` with the environment active, then add categories, users and tickets at /admin/.
+Open http://127.0.0.1:8000/ to sign in or choose **Sign up free** to create a regular CampusFix account. Use a separate password for this lab demo. The Classroom ZIP includes a local demonstration database. The Git repository excludes the database and credentials. For a fresh database run `python manage.py createsuperuser` with the environment active, then add categories, users and tickets at /admin/.
 
 ## Verify
 

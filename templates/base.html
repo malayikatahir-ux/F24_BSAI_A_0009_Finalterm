@@ -5,6 +5,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}IT Help Desk{% endblock %} | CampusFix</title>
+    <link rel="preload" href="{% static 'manrope.woff2' %}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{% static 'fraunces.woff2' %}" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{% static 'bootstrap.min.css' %}">
     <link rel="stylesheet" href="{% static 'style.css' %}">
 </head>
@@ -26,7 +28,7 @@
             </form>
         </div>
         {% else %}
-        <span class="school">Riphah International University <b> / </b> Sahiwal</span>
+        <img class="school" src="{% static 'riphah.webp' %}" alt="Riphah International University" width="162" height="47">
         {% endif %}
     </div>
 </nav>

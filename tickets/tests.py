@@ -63,3 +63,48 @@ class TicketTests(TestCase):
         self.owner.delete()
         self.client.force_login(self.other)
         self.assertContains(self.client.get("/"), "No tickets yet.")
+
+    def test_signup(self):
+        url = reverse("signup")
+        self.assertContains(self.client.get(reverse("login")), url)
+        self.assertContains(self.client.get(url), "Create account")
+        data = {"username": "newstudent", "password1": "Sample-Pass-496",
+                "password2": "Sample-Pass-496", "is_staff": "1", "is_superuser": "1"}
+        self.assertRedirects(self.client.post(url, data), "/")
+        account = get_user_model().objects.get(username="newstudent")
+        self.assertFalse(account.is_staff or account.is_superuser)
+        self.assertEqual(int(self.client.session["_auth_user_id"]), account.pk)
+        self.assertEqual(self.client.get(self.edit).status_code, 403)
+
+    def test_invalid_signup(self):
+        url = reverse("signup")
+        data = {"username": "staff1", "password1": "Sample-Pass-496", "password2": "different"}
+        response = self.client.post(url, data)
+        self.assertIn("username", response.context["form"].errors)
+        self.assertIn("password2", response.context["form"].errors)
+        self.assertEqual(get_user_model().objects.count(), 2)
+
+    def test_signup_duplicate_after_validation(self):
+        from django.test import RequestFactory
+        from .forms import SignUpForm
+        from .views import SignUp
+
+        data = {"username": "simultaneous", "password1": "Example-pass-734",
+                "password2": "Example-pass-734"}
+        form = SignUpForm(data)
+        self.assertTrue(form.is_valid())
+        account = get_user_model().objects.create_user(data["username"])
+        view = SignUp()
+        view.setup(RequestFactory().post(reverse("signup"), data))
+        view.object = None
+        response = view.form_valid(form)
+        response.render()
+        self.assertContains(response, "This username is taken")
+        self.assertEqual(get_user_model().objects.get(username=data["username"]), account)
+
+    def test_existing_name_is_case_insensitive(self):
+        response = self.client.post(reverse("signup"), {
+            "username": "STAFF1", "password1": "Sample-Pass-496", "password2": "Sample-Pass-496"
+        })
+        self.assertContains(response, "This username is taken")
+        self.assertNotIn("_auth_user_id", self.client.session)

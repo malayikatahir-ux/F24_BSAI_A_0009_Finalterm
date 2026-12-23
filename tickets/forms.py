@@ -1,5 +1,16 @@
 from django import forms
+from django.contrib.auth.forms import UserCreationForm
 from .models import Ticket
+
+
+class SignUpForm(UserCreationForm):
+    duplicate_message = "This username is taken. Log in or choose a different username."
+
+    def clean_username(self):
+        name = self.cleaned_data["username"]
+        if self._meta.model.objects.filter(username__iexact=name).exists():
+            raise forms.ValidationError(self.duplicate_message)
+        return name
 
 
 class TicketForm(forms.ModelForm):
