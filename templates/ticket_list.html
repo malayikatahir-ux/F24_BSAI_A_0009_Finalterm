@@ -1,30 +1,30 @@
 {% extends 'base.html' %}
-{% load static %}
-{% block title %}All tickets{% endblock %}
+{% block title %}Tickets{% endblock %}
 {% block content %}
-<header class="masthead">
-    <div>
-        <p class="eyebrow">Sahiwal campus &nbsp; / &nbsp; IT Help Desk</p>
-        <h1>All tickets</h1>
+<header class="hero masthead">
+    <div class="container">
+        <p class="eyebrow">Campus IT help desk</p>
+        <h1>{% if mine %}My{% else %}All{% endif %} <em>tickets</em></h1>
         <p>{{ ticket_list|length }} ticket{{ ticket_list|length|pluralize }} &nbsp; · &nbsp; Newest first</p>
     </div>
-    <img src="{% static 'sahiwal-small.webp' %}" alt="">
 </header>
-<section class="ledger" aria-label="Campus tickets">
-    <div class="entry headings"><span>Ticket</span><span>Priority</span><span>Reported by</span><span>Created</span></div>
-    {% for ticket in ticket_list %}
-    <article class="entry">
-        <div>
-            <small>#{{ ticket.pk|stringformat:"03d" }} &nbsp; / &nbsp; {{ ticket.category.name }}</small>
-            <h2><a href="{{ ticket.get_absolute_url }}">{{ ticket.title }}</a></h2>
-        </div>
-        <span class="priority {{ ticket.priority }}">{{ ticket.priority }}</span>
-        <span>{{ ticket.reporter.username }}</span>
-        <time>{{ ticket.created_at|date:"d M Y" }}</time>
-        <span class="arrow" aria-hidden="true">↗</span>
-    </article>
-    {% empty %}
-    <p class="p-4">No tickets yet.</p>
-    {% endfor %}
-</section>
+<div class="container">
+    <section class="ledger" aria-label="Campus tickets">
+        <div class="entry headings"><span>Ticket</span><span>Priority</span><span>Reported by</span><span>Created</span></div>
+        {% for ticket in ticket_list %}
+        <article class="entry">
+            <div>
+                <small>#{{ ticket.pk|stringformat:"03d" }} &nbsp; / &nbsp; {{ ticket.category.name }}</small>
+                <h2><a href="{{ ticket.get_absolute_url }}">{{ ticket.title }}</a></h2>
+            </div>
+            <span class="priority {{ ticket.priority }}">{{ ticket.priority }}</span>
+            <span>{{ ticket.reporter.username }}</span>
+            <time>{{ ticket.created_at|date:"d M Y" }}</time>
+            <span class="arrow" aria-hidden="true">→</span>
+        </article>
+        {% empty %}
+        <p class="p-4">No tickets yet.</p>
+        {% endfor %}
+    </section>
+</div>
 {% endblock %}

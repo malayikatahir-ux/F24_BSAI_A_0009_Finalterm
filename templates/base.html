@@ -11,29 +11,40 @@
     <link rel="stylesheet" href="{% static 'style.css' %}">
 </head>
 <body>
+<div class="strip">
+    <div class="container">
+        <span>Riphah International University</span>
+        <span>Sahiwal Campus</span>
+    </div>
+</div>
 <nav class="navbar">
-    <div class="container gap-3">
+    <div class="container">
         <a class="navbar-brand" href="{% url 'ticket_list' %}">
-            <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
-                <path fill="currentColor" d="M0 11 18 2l18 9v3H0zM3 16h5v13H3zm12 0h6v13h-6zm13 0h5v13h-5zM0 31h36v3H0z"/>
-            </svg>CampusFix
+            <img src="{% static 'riphah-sahiwal.png' %}" alt="Riphah" width="194" height="67">
+            <span>CampusFix</span>
         </a>
-        {% if user.is_authenticated %}
         <div class="actions">
-            <a class="btn btn-primary" href="{% url 'ticket_create' %}">+ New Ticket</a>
-            <span>{{ user.username }}</span>
+            {% if user.is_authenticated %}
+            <a href="{% url 'ticket_list' %}">All tickets</a>
+            <a href="{% url 'ticket_list' %}?mine=1">My tickets</a>
+            <a class="btn gold" href="{% url 'ticket_create' %}">+ New Ticket</a>
+            <span class="user">{{ user.username }}</span>
             <form method="post" action="{% url 'logout' %}">
                 {% csrf_token %}
                 <button class="logout">Log out</button>
             </form>
+            {% else %}
+            <a href="#support">IT services</a>
+            <a href="{% url 'login' %}">Log in</a>
+            <a class="btn gold" href="{% url 'signup' %}">Sign up free</a>
+            {% endif %}
         </div>
-        {% else %}
-        <img class="school" src="{% static 'riphah.webp' %}" alt="Riphah International University" width="162" height="47">
-        {% endif %}
     </div>
 </nav>
-<main class="container">
+<main>
     {% block content %}{% endblock %}
 </main>
+<footer><div class="container"><strong>CampusFix</strong> &nbsp; / &nbsp; IT Help Desk &nbsp; · &nbsp; Sahiwal Campus</div></footer>
 </body>
 </html>
+

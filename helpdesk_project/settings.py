@@ -1,3 +1,4 @@
+from configparser import ConfigParser
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -47,12 +48,29 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'helpdesk_project.wsgi.application'
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+config = ConfigParser(interpolation=None)
+config.read(BASE_DIR / ".env")
+
+if config.has_section("postgres"):
+    pg = config["postgres"]
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": pg["name"],
+            "USER": pg["user"],
+            "PASSWORD": pg["password"],
+            "HOST": pg.get("host", "127.0.0.1"),
+            "PORT": pg.get("port", "5432"),
+        }
     }
-}
+else:
+    # Keep the submitted lab demo portable on machines without PostgreSQL.
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "db.sqlite3",
+        }
+    }
 
 AUTH_PASSWORD_VALIDATORS = [
     {

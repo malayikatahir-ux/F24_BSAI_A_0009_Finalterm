@@ -33,6 +33,17 @@ class TicketList(LoginRequiredMixin, ListView):
     ordering = ["-created_at", "-pk"]
     template_name = "ticket_list.html"
 
+    def get_queryset(self):
+        tickets = super().get_queryset()
+        if self.request.GET.get("mine") == "1":
+            return tickets.filter(reporter=self.request.user)
+        return tickets
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["mine"] = self.request.GET.get("mine") == "1"
+        return context
+
 
 class TicketDetail(LoginRequiredMixin, DetailView):
     model = Ticket

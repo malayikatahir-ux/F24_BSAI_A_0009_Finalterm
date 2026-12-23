@@ -1,59 +1,65 @@
 {% extends 'base.html' %}
-{% load static %}
 {% block title %}{% if signup %}Sign up{% else %}Log in{% endif %}{% endblock %}
 {% block content %}
-<div class="welcome">
-    <figure>
-        <img src="{% static 'sahiwal.webp' %}" width="960" height="960"
-             srcset="{% static 'sahiwal-small.webp' %} 480w, {% static 'sahiwal.webp' %} 960w"
-             sizes="(max-width: 760px) 205px, 480px" fetchpriority="high"
-             alt="Green ink sketch of the arched entrance to Riphah International University, Sahiwal">
-        <figcaption>Sahiwal Campus</figcaption>
-    </figure>
-    <section class="login">
-        <p class="eyebrow">Campus IT help desk</p>
-        <h1>{% if signup %}Join CampusFix{% else %}Welcome <span>back<svg viewBox="0 0 128 14" aria-hidden="true"><path d="M3 10 Q56 -2 125 6 Q70 4 32 12"/></svg></span>{% endif %}</h1>
-        {% if signup %}
-        <p>Create a free account to report IT issues. Choose a password just for CampusFix.</p>
-        {% else %}
-        <p>Use your CampusFix username to report an issue or check tickets.</p>
-        {% endif %}
-        <form method="post" id="account-form">
-            {% csrf_token %}
-            {{ form.non_field_errors }}
-            {% for field in form %}
-            <div>
-                {{ field.label_tag }}
-                {{ field }}
-                {% if field.name == "password1" %}
-                <small id="id_password1_helptext">Use at least 8 characters, including a letter. Avoid common passwords.</small>
-                {% endif %}
-                {{ field.errors }}
-            </div>
-            {% endfor %}
-            {% if not signup %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
-            <button class="btn btn-primary w-100">{% if signup %}Create account{% else %}Log in{% endif %} <span class="float-end" aria-hidden="true">→</span></button>
-        </form>
-        <p class="switch">
-            {% if signup %}Already registered? <a href="{% url 'login' %}">Log in</a>
-            {% else %}New to CampusFix? <a href="{% url 'signup' %}">Sign up free</a>{% endif %}
-        </p>
-    </section>
-    <script>
-        const accountForm = document.getElementById("account-form");
-        const submitButton = accountForm.querySelector("button");
-        accountForm.addEventListener("submit", event => {
-            if (submitButton.disabled) {
-                event.preventDefault();
-                return;
-            }
-            submitButton.disabled = true;
-            submitButton.setAttribute("aria-busy", "true");
-        });
-        window.addEventListener("pageshow", () => {
-            submitButton.disabled = false;
-            submitButton.removeAttribute("aria-busy");
-        });
-    </script>
-</div>
+<section class="hero">
+    <div class="container">
+        <div class="login">
+            <p class="eyebrow">Campus IT support</p>
+            <h1>{% if signup %}Create an <em>account.</em>{% else %}Welcome <em>back.</em>{% endif %}</h1>
+            <p>{% if signup %}Choose a username and a password just for CampusFix.{% else %}Log in to report an issue or check your tickets.{% endif %}</p>
+            <form method="post" id="account-form">
+                {% csrf_token %}
+                {{ form.non_field_errors }}
+                {% for field in form %}
+                <div>
+                    {{ field.label_tag }}
+                    {{ field }}
+                    {% if field.name == "password1" %}
+                    <small id="id_password1_helptext">Use at least 8 characters with a letter. Avoid common passwords.</small>
+                    {% endif %}
+                    {{ field.errors }}
+                </div>
+                {% endfor %}
+                {% if not signup %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+                <button class="btn btn-primary gold w-100">{% if signup %}Create account{% else %}Log in{% endif %}<span aria-hidden="true">→</span></button>
+            </form>
+            <p class="switch">
+                {% if signup %}Already registered? <a href="{% url 'login' %}">Log in</a>
+                {% else %}New to CampusFix? <a href="{% url 'signup' %}">Sign up free</a>{% endif %}
+            </p>
+        </div>
+    </div>
+</section>
+<section id="support" class="container">
+    <div class="services">
+        <article>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 11Q16-2 30 11M6 16Q16 6 26 16M10 21Q16 15 22 21"/><circle cx="16" cy="26" r="1.8"/></svg>
+            <div><h2>Network</h2><p>Wi-Fi, slow connections and lab access</p></div>
+        </article>
+        <article>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="4" width="28" height="19" rx="2"/><path d="M16 23v5m-7 0h14M2 18h28"/></svg>
+            <div><h2>Hardware</h2><p>Computers, projectors and printers</p></div>
+        </article>
+        <article>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 4h22v24H5zM10 10h12M10 16h6m-6 6h4M18 21l3 3 5-7"/></svg>
+            <div><h2>Ticket history</h2><p>View reports and edit your own tickets</p></div>
+        </article>
+    </div>
+</section>
+<script>
+    const accountForm = document.getElementById("account-form");
+    const submitButton = accountForm.querySelector("button");
+    accountForm.addEventListener("submit", event => {
+        if (submitButton.disabled) {
+            event.preventDefault();
+            return;
+        }
+        submitButton.disabled = true;
+        submitButton.setAttribute("aria-busy", "true");
+    });
+    window.addEventListener("pageshow", () => {
+        submitButton.disabled = false;
+        submitButton.removeAttribute("aria-busy");
+    });
+</script>
 {% endblock %}

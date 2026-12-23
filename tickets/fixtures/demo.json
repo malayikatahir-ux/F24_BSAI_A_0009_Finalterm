@@ -1,0 +1,86 @@
+[
+{
+  "model": "tickets.category",
+  "pk": 1,
+  "fields": {
+    "name": "Network"
+  }
+},
+{
+  "model": "tickets.category",
+  "pk": 2,
+  "fields": {
+    "name": "Hardware"
+  }
+},
+{
+  "model": "tickets.ticket",
+  "pk": 1,
+  "fields": {
+    "title": "Projector loses signal in Room 204",
+    "description": "The projector shows the laptop screen for a minute, then goes blank. I tried a second HDMI cable.",
+    "priority": "Medium",
+    "created_at": "2026-12-23T03:55:14.997Z",
+    "category": 2,
+    "reporter": [
+      "staff1"
+    ]
+  }
+},
+{
+  "model": "tickets.ticket",
+  "pk": 2,
+  "fields": {
+    "title": "Slow Wi-Fi in the library",
+    "description": "Pages take a long time to load near the reading desks on the first floor.",
+    "priority": "Low",
+    "created_at": "2026-12-23T03:55:15.027Z",
+    "category": 1,
+    "reporter": [
+      "student1"
+    ]
+  }
+},
+{
+  "model": "tickets.ticket",
+  "pk": 3,
+  "fields": {
+    "title": "Lab 3 computers cannot connect",
+    "description": "Six computers in the front row have no network access. The lab starts at 10 am.",
+    "priority": "High",
+    "created_at": "2026-12-23T03:55:15.055Z",
+    "category": 1,
+    "reporter": [
+      "staff1"
+    ]
+  }
+},
+{
+  "model": "tickets.ticket",
+  "pk": 5,
+  "fields": {
+    "title": "Projector not starting in Lab 2",
+    "description": "The projector power light stays red after I press the power button. The next practical starts at 11 am.",
+    "priority": "High",
+    "created_at": "2026-12-23T04:43:56.616Z",
+    "category": 2,
+    "reporter": [
+      "staff1"
+    ]
+  }
+},
+{
+  "model": "tickets.ticket",
+  "pk": 4,
+  "fields": {
+    "title": "Wi-Fi drops in the reading room",
+    "description": "The connection drops every few minutes near the second floor reading room. Other students at the same table have the same problem.",
+    "priority": "Medium",
+    "created_at": "2026-12-23T04:43:46.708Z",
+    "category": 1,
+    "reporter": [
+      "student1"
+    ]
+  }
+}
+]
