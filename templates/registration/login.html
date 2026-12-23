@@ -1,15 +1,22 @@
 {% extends 'base.html' %}
+{% load static %}
 {% block title %}Log in{% endblock %}
 {% block content %}
-<section class="panel mx-auto p-4 p-md-5 login">
-    <p class="eyebrow">Campus IT support</p>
-    <h1>Log in</h1>
-    <p class="text-secondary">Report a problem or check campus tickets.</p>
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_div }}
-        <input type="hidden" name="next" value="{{ next }}">
-        <button class="btn btn-primary w-100">Log in</button>
-    </form>
-</section>
+<div class="welcome">
+    <figure>
+        <img src="{% static 'campus.svg' %}" alt="Illustration of a university courtyard at sunset">
+        <figcaption>Campus IT Services <span>Sahiwal</span></figcaption>
+    </figure>
+    <section class="login">
+        <p class="eyebrow">IT Help Desk</p>
+        <h1>Welcome back</h1>
+        <p>Log in to report an IT issue or view campus tickets.</p>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_div }}
+            <input type="hidden" name="next" value="{{ next }}">
+            <button class="btn btn-primary w-100">Log in <span class="float-end">→</span></button>
+        </form>
+    </section>
+</div>
 {% endblock %}

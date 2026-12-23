@@ -10,21 +10,27 @@
 </head>
 <body>
 <nav class="navbar">
-    <div class="container gap-3 py-2">
-        <a class="navbar-brand fw-bold" href="{% url 'ticket_list' %}"><span class="logo">+</span> CampusFix</a>
+    <div class="container gap-3">
+        <a class="navbar-brand" href="{% url 'ticket_list' %}">
+            <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
+                <path fill="currentColor" d="M0 11 18 2l18 9v3H0zM3 16h5v13H3zm12 0h6v13h-6zm13 0h5v13h-5zM0 31h36v3H0z"/>
+            </svg>CampusFix
+        </a>
         {% if user.is_authenticated %}
-        <div class="d-flex align-items-center gap-3 flex-wrap">
-            <a class="btn btn-light" href="{% url 'ticket_create' %}">+ New Ticket</a>
+        <div class="actions">
+            <a class="btn btn-primary" href="{% url 'ticket_create' %}">+ New Ticket</a>
             <span>{{ user.username }}</span>
             <form method="post" action="{% url 'logout' %}">
                 {% csrf_token %}
-                <button class="btn btn-outline-light btn-sm">Log out</button>
+                <button class="logout">Log out</button>
             </form>
         </div>
+        {% else %}
+        <span class="school">Riphah International University <b> / </b> Sahiwal</span>
         {% endif %}
     </div>
 </nav>
-<main class="container py-5">
+<main class="container">
     {% block content %}{% endblock %}
 </main>
 </body>

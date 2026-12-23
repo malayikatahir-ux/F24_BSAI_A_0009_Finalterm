@@ -1,16 +1,27 @@
 {% extends 'base.html' %}
-{% block title %}Tickets{% endblock %}
+{% load static %}
+{% block title %}All tickets{% endblock %}
 {% block content %}
-<p class="eyebrow">Campus IT support</p>
-<h1 class="mb-4">All tickets <span class="count">{{ ticket_list|length }}</span></h1>
-<section class="panel">
+<header class="masthead">
+    <div>
+        <p class="eyebrow">Sahiwal campus &nbsp; / &nbsp; IT Help Desk</p>
+        <h1>All tickets</h1>
+        <p>{{ ticket_list|length }} ticket{{ ticket_list|length|pluralize }} &nbsp; · &nbsp; Newest first</p>
+    </div>
+    <img src="{% static 'campus.svg' %}" alt="">
+</header>
+<section class="ledger" aria-label="Campus tickets">
+    <div class="entry headings"><span>Ticket</span><span>Priority</span><span>Reported by</span><span>Created</span></div>
     {% for ticket in ticket_list %}
-    <article class="d-flex flex-wrap gap-3 align-items-center p-4">
-        <div class="me-auto">
-            <h2 class="h5"><a href="{{ ticket.get_absolute_url }}">{{ ticket.title }}</a></h2>
-            <small>{{ ticket.category.name }} &middot; {{ ticket.reporter.username }} &middot; {{ ticket.created_at|date:"d M Y" }}</small>
+    <article class="entry">
+        <div>
+            <small>#{{ ticket.pk|stringformat:"03d" }} &nbsp; / &nbsp; {{ ticket.category.name }}</small>
+            <h2><a href="{{ ticket.get_absolute_url }}">{{ ticket.title }}</a></h2>
         </div>
         <span class="priority {{ ticket.priority }}">{{ ticket.priority }}</span>
+        <span>{{ ticket.reporter.username }}</span>
+        <time>{{ ticket.created_at|date:"d M Y" }}</time>
+        <span class="arrow" aria-hidden="true">↗</span>
     </article>
     {% empty %}
     <p class="p-4">No tickets yet.</p>
