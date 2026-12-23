@@ -15,3 +15,11 @@ small, dt { color: #53667c; }
 .Medium { background: #fff1cf; color: #895003; }
 .Low { background: #d9f6ed; color: #136653; }
 .count { background: #e1e9f4; vertical-align: middle; }
+.login { max-width: 460px; }
+.editor { max-width: 670px; }
+.panel form > div { margin: 1.2rem 0; }
+label { display: block; margin-bottom: .4rem; font-weight: 600; }
+.login input { width: 100%; border: 1px solid #bdcbd8; border-radius: 7px; padding: .6rem; }
+.btn-primary { background: #10675d; border-color: #10675d; }
+.btn-primary:hover { background: #0e4d45; border-color: #0e4d45; }
+.errorlist { color: #a22d32; padding-left: 1rem; }

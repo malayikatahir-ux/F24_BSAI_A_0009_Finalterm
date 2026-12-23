@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>403 · Access denied</h1>
+<p>Only the person who reported this ticket can edit it.</p>
+<a href="{% url 'ticket_list' %}">Back to all tickets</a>
+{% endblock %}

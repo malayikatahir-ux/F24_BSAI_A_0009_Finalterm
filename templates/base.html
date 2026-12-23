@@ -12,6 +12,16 @@
 <nav class="navbar">
     <div class="container gap-3 py-2">
         <a class="navbar-brand fw-bold" href="{% url 'ticket_list' %}"><span class="logo">+</span> CampusFix</a>
+        {% if user.is_authenticated %}
+        <div class="d-flex align-items-center gap-3 flex-wrap">
+            <a class="btn btn-light" href="{% url 'ticket_create' %}">+ New Ticket</a>
+            <span>{{ user.username }}</span>
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button class="btn btn-outline-light btn-sm">Log out</button>
+            </form>
+        </div>
+        {% endif %}
     </div>
 </nav>
 <main class="container py-5">

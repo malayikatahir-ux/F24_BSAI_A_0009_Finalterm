@@ -13,5 +13,8 @@
     </dl>
     <h2 class="h5">Description</h2>
     <p>{{ ticket.description|linebreaksbr }}</p>
+    {% if user == ticket.reporter %}
+    <a class="btn btn-primary" href="{% url 'ticket_edit' ticket.pk %}">Edit</a>
+    {% endif %}
 </article>
 {% endblock %}

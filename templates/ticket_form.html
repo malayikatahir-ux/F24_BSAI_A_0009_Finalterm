@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}{% if object %}Edit ticket{% else %}New ticket{% endif %}{% endblock %}
+{% block content %}
+<section class="panel mx-auto p-4 p-md-5 editor">
+    <p class="eyebrow">Campus IT support</p>
+    <h1>{% if object %}Edit ticket{% else %}New ticket{% endif %}</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_div }}
+        <button class="btn btn-primary">Save</button>
+        <a class="ms-3" href="{% url 'ticket_list' %}">Cancel</a>
+    </form>
+</section>
+{% endblock %}
